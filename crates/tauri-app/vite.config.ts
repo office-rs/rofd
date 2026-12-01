@@ -49,7 +49,9 @@ export default defineConfig({
     // 目录向上找 node_modules 会落到 web-app/node_modules —— CI 只装 tauri-app 依赖
     // 时该目录不存在，Rollup 解析失败。dedupe 强制这些共享依赖解析到项目根
     // （tauri-app）的 node_modules，同时避免同一份 UI 源码出现双 vue 实例。
-    dedupe: ["vue", "ant-design-vue"],
+    // The SDK source is aliased in from ../web-view/sdk/src, so its bare
+    // @office-rs/font-runtime import needs the same treatment (web-app does).
+    dedupe: ["vue", "ant-design-vue", "@office-rs/font-runtime"],
   },
   publicDir: webAppPublic,
   // Keep the SDK out of dep pre-bundle: it pulls in a .wasm via import.meta.url,
