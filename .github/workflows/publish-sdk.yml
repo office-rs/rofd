@@ -86,6 +86,19 @@ jobs:
           echo "=== .npmrc after strip ==="
           cat "$npmrc" || true
 
+      # The repo links the sibling fonts workspace with file:; CI has no such
+      # checkout, so the release build resolves @office-rs/font-runtime from
+      # npm. A published package must carry a registry dependency anyway.
+      - name: Point font-runtime at the published package
+        working-directory: crates/web-view/sdk
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            p.dependencies["@office-rs/font-runtime"] = "^1.0.0";
+            fs.writeFileSync("package.json", JSON.stringify(p, null, 2) + "\n");
+          '
+
       - name: Install SDK devDeps (typescript)
         working-directory: crates/web-view/sdk
         run: npm install --no-audit --no-fund
