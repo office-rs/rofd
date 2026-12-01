@@ -28,7 +28,7 @@ serde = { version = "1", features = ["derive"] }
 # discovery/spool via office-rs-print (external library — the shell still
 # depends on no rofd crate, AGENTS §4.9); base64 carries the PDF payload,
 # serde_json builds the progress event payloads (and the wire-shape test).
-office-rs-print = { workspace = true }
+office-rs-print = { workspace = true, features = ["backend"] }
 base64 = "0.22"
 serde_json = "1"
 
