@@ -5,9 +5,14 @@ follow the git tags published to GitHub Releases (`vX.Y.Z`); the npm SDK
 `@office-rs/rofd` is versioned on its own track, documented under
 `SDK X.Y.Z` headings.
 
-## Unreleased
+## v0.1.7
 
-### SDK 0.2.0
+This release brings the signing line to both exits (the Rust component and
+the npm SDK) and ships the desktop system-font channel plus CJK font slices
+that carry ASCII. It ships together with SDK 0.1.7 (below); the published
+crates move to 0.1.7.
+
+### SDK 0.1.7 (@office-rs/rofd)
 - **签章与验签，组件和 SDK 同名对齐**（签章 spec 2026-11-23 §17.11、
   §17.13）：实例上新增 `ofd.verifySignatures(options?)`——验当前打开的文档，
   存没存盘都行，不用先存盘；`ofd.sign(pfx, password, options)` 给当前文档
@@ -78,6 +83,14 @@ follow the git tags published to GitHub Releases (`vX.Y.Z`); the npm SDK
 ### Changed
 - **状态栏说的是当前文档**（签章 spec 2026-11-23 §17.13，M12 定稿）：验签针对打开的文档，存没存盘都行；"验签"按钮不再去验盘上文件。签章落笔产生的告警经 `on_warning` / `setOnWarning` 交给宿主，不再打到控制台。
 - wasm caret blink 从 60Hz 帧累计器改为真实时钟 deadline（`web_time::Instant`）；`renderFrame()` 返回下一帧调度需求（0 / 毫秒 / -1）
+
+### Downloads
+Windows installers (pick one):
+
+| File | Installer | Notes |
+|---|---|---|
+| `rofd_0.1.7_x64-setup.exe` | NSIS | Standard install wizard, recommended |
+| `rofd_0.1.7_x64_en-US.msi` | MSI | Suited for enterprise bulk deployment |
 
 ## v0.1.6
 
